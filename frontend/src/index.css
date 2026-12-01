@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0B0B0B;
+  --bg-secondary: #141414;
+  --bg-card: #181818;
+  --bg-input: #1F1F1F;
+  --border-color: #262626;
+  --text-main: #FFFFFF;
+  --text-muted: #B8B8B8;
+  --gold-accent: #E5B93F;
+}
+
+html.light {
+  --bg-primary: #F8F9FA;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-input: #F1F3F5;
+  --border-color: #E2E8F0;
+  --text-main: #0F172A;
+  --text-muted: #64748B;
+  --gold-accent: #C7951B;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Light & Dark Theme Utility Classes */
+.bg-theme-main {
+  background-color: var(--bg-primary);
+}
+
+.bg-theme-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.bg-theme-card {
+  background-color: var(--bg-card);
+}
+
+.border-theme {
+  border-color: var(--border-color);
+}
+
+.text-theme-main {
+  color: var(--text-main);
+}
+
+.text-theme-muted {
+  color: var(--text-muted);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-accent);
+}
+
+/* Luxury animations and utility classes */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #FFF1B8 0%, #E5B93F 50%, #C8991D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html.light .gold-gradient-text {
+  background: linear-gradient(135deg, #B8860B 0%, #D4AF37 50%, #8A6200 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-bg {
+  background: linear-gradient(135deg, #F5CE62 0%, #E5B93F 50%, #C4941E 100%);
+}
+
+.gold-border-glow {
+  border: 1px solid rgba(229, 185, 63, 0.4);
+  box-shadow: 0 0 15px rgba(229, 185, 63, 0.15);
+}
+
+.gold-border-glow:hover {
+  border-color: #E5B93F;
+  box-shadow: 0 0 25px rgba(229, 185, 63, 0.3);
+}
+
+/* Pulse animation for discounts */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.92; transform: scale(1.02); }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}

@@ -1,0 +1,17 @@
+# Robots.txt for THE DEAL DISTRICT (https://thedealdistrict.pk)
+User-agent: *
+Allow: /
+Allow: /shop
+Allow: /product/
+Allow: /contact
+Allow: /track
+
+# Restrict sensitive admin and checkout API paths
+Disallow: /admin
+Disallow: /checkout
+Disallow: /api/
+Disallow: /order-confirmed/
+
+# Host & Sitemap
+Host: https://thedealdistrict.pk
+Sitemap: https://thedealdistrict.pk/sitemap.xml
